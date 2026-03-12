@@ -1,0 +1,140 @@
+package java_adv.spring_framework.Task_two.main;
+
+import java.util.*;
+
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+import java_adv.spring_framework.Task_two.entity.*;
+
+public class JavaApp {
+
+	static Map<Integer, Department> departments = new HashMap<>();
+	static Map<Integer, Employee> employees = new HashMap<>();
+
+	static int deptId = 101;
+	static int empId = 501;
+
+	public static void execution() {
+
+		Scanner sc = new Scanner(System.in);
+
+		ConfigurableApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");
+
+		while (true) {
+
+			System.out.println("\n1.Add Department");
+			System.out.println("2.Add Employee");
+			System.out.println("3.Update Salary");
+			System.out.println("4.Delete Employee");
+			System.out.println("5.Display Employee");
+			System.out.println("6.Exit");
+
+			int choice = sc.nextInt();
+			sc.nextLine();
+
+			switch (choice) {
+
+			case 1:
+
+				String name = sc.next();
+				String location = sc.next();
+
+				Department dept = new Department(deptId, name, location);
+				departments.put(deptId, dept);
+
+				System.out.println("Department added successfully");
+				System.out.println("Department ID: " + deptId);
+				System.out.println("Name: " + name);
+				System.out.println("Location: " + location);
+
+				deptId++;
+				break;
+
+			case 2:
+
+				String empName = sc.next();
+				double salary = sc.nextDouble();
+				int departmentId = sc.nextInt();
+
+				Department d = departments.get(departmentId);
+
+				if (d == null) {
+					System.out.println("Department not found");
+					break;
+				}
+
+				Employee emp = new Employee(empId, empName, salary);
+				emp.setDepartment(d);
+
+				employees.put(empId, emp);
+
+				System.out.println("Employee added successfully");
+				System.out.println("Employee ID: " + empId);
+				System.out.println("Name: " + empName);
+				System.out.println("Salary: " + salary);
+
+				System.out.println("\nDepartment:");
+				System.out.println("  Name: " + d.getName());
+				System.out.println("  Location: " + d.getLocation());
+
+				empId++;
+				break;
+
+			case 3:
+
+				int eId = sc.nextInt();
+				double newSalary = sc.nextDouble();
+
+				Employee e = employees.get(eId);
+
+				if (e == null) {
+					System.out.println("Employee not found");
+					break;
+				}
+
+				e.setSalary(newSalary);
+				System.out.println("Salary updated successfully");
+
+				break;
+
+			case 4:
+
+				int deleteId = sc.nextInt();
+
+				if (employees.remove(deleteId) != null)
+					System.out.println("Employee deleted successfully");
+				else
+					System.out.println("Employee not found");
+
+				break;
+
+			case 5:
+
+				int displayId = sc.nextInt();
+
+				Employee emp1 = employees.get(displayId);
+
+				if (emp1 == null) {
+					System.out.println("Employee not found");
+					break;
+				}
+
+				System.out.println("Employee ID: " + emp1.getId());
+				System.out.println("Name: " + emp1.getName());
+				System.out.println("Salary: " + emp1.getSalary());
+
+				System.out.println("\nDepartment:");
+				System.out.println("  Name: " + emp1.getDepartment().getName());
+				System.out.println("  Location: " + emp1.getDepartment().getLocation());
+
+				break;
+
+			case 6:
+				context.close();
+				sc.close();
+				return;
+			}
+		}
+	}
+}

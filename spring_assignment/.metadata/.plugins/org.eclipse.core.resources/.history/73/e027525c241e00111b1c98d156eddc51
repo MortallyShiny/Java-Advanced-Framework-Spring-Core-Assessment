@@ -1,0 +1,28 @@
+package java_adv.spring_framework.Task_one.main;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+public class JavaApp {
+	public static void execution() {
+		ApplicationContext context =
+                new ClassPathXmlApplicationContext("applicationContext.xml");
+
+        Student student = (Student) context.getBean("student");
+
+        System.out.println("Student ID: " + student.getId());
+        System.out.println("Name: " + student.getName());
+
+        System.out.println("\nProfile:");
+        System.out.println("Email: " + student.getProfile().getEmail());
+        System.out.println("Phone: " + student.getProfile().getPhone());
+
+        System.out.println("\nDepartment:");
+        System.out.println(student.getDepartment().getName());
+
+        System.out.println("\nCourses Enrolled:");
+
+        for (Course c : student.getCourses()) {
+            System.out.println(c.getCourseName() + " (" + c.getCredits() + " Credits)");
+        }
+	}
+}

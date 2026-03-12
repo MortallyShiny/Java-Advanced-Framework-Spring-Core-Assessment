@@ -1,0 +1,5 @@
+package java_adv.spring_framework.Task_one.entity;
+
+public class StudentProfile {
+
+}

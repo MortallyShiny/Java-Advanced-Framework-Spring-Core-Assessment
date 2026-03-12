@@ -1,0 +1,34 @@
+package java_adv.spring_framework.Task_five.main;
+
+import org.springframework.context.ConfigurableApplicationContext;
+import org.springframework.context.support.ClassPathXmlApplicationContext;
+
+import java_adv.spring_framework.Task_five.entity.*;
+
+public class JavaApp {
+
+	public static void execution() {
+
+		ConfigurableApplicationContext context = new ClassPathXmlApplicationContext("applicationContext.xml");
+
+		School school = (School) context.getBean("school");
+
+		System.out.println("School added successfully");
+
+		System.out.println("School ID: " + school.getId());
+		System.out.println("Name: " + school.getName());
+		System.out.println("City: " + school.getCity());
+
+		System.out.println("\nStudents:");
+
+		int i = 1;
+		for (Student s : school.getStudents()) {
+
+			System.out.println("  " + i + ". " + s.getName() + " - Grade " + s.getGrade());
+
+			i++;
+		}
+
+		context.close();
+	}
+}
